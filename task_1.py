@@ -11,8 +11,8 @@ step=(x_max-x_min)/1000 # щаг дискретизации 1000 точек
 if not os.path.exists("results"):
     os.makedirs("results")
 # пустые списки для хранения точек
-x_vals[]
-y_vals[]
+x_vals=[]
+y_vals=[]
 # открываем файл для записи
 with open("results/results.txt", "w", encoding='utf-8')
     x=x_min
