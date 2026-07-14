@@ -9,31 +9,31 @@ x_max=10.0 # правая граница по х
 step=(x_max-x_min)/1000 # щаг дискретизации 1000 точек
 # если папки резы нет создать ее
 if not os.path.exists("results")
-os.makedirs("results")
+    os.makedirs("results")
 # пустые списки для хранения точек
 x_vals[]
 y_vals[]
 # открываем файл для записи
 with open("results/results.txt", "w", encoding='utf-8')
-x=x_min
-while x<=x_max+0.0001: # проходим по всем х от -10 до 10
+    x=x_min
+    while x<=x_max+0.0001: # проходим по всем х от -10 до 10
     # первая сумма (зависит от х)
-    sum1=0.0 #перезаписываем чтобы не было предыдущих значений
-    for i in range(1,6):
-        sum1+=i*math.cos((i+1)*x+i)
+        sum1=0.0 #перезаписываем чтобы не было предыдущих значений
+        for i in range(1,6):
+            sum1+=i*math.cos((i+1)*x+i)
         # вторая сумма (не зависит)
         sum2=0.0
         for i in range(1,6):
             sum2+=i*math.cos((i+1)*A+1)
             #значение функции
-            y=sum1*sum2
+        y=sum1*sum2
 # записываю в файл х и у через 4 пробела
-file.write(str(x)+"    "+str(y)+"\n")
+        file.write(str(x)+"    "+str(y)+"\n")
 # сохраняю точки для графика
-x_vals.append(x)
-y_vals.append(y)
+        x_vals.append(x)
+        y_vals.append(y)
 #перехожу к след х
-x+=step
+        x+=step
 print("Файл results.txt создан!")
 # построение графика :(
 plt.figure(figsize=(10, 6)) #размеры графика
