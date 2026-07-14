@@ -8,7 +8,7 @@ x_min=-10.0 # левая граница по х
 x_max=10.0 # правая граница по х
 step=(x_max-x_min)/1000 # щаг дискретизации 1000 точек
 # если папки резы нет создать ее
-if not os.path.exists("results")
+if not os.path.exists("results"):
     os.makedirs("results")
 # пустые списки для хранения точек
 x_vals[]
