@@ -18,3 +18,5 @@ while x<=x_max+0.0001:
         sum2=0.0
         for i in range(1,6):
             sum2+=i*math.cos((i+1)*A+1)
+            y=sum1*sum2
+            
