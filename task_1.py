@@ -14,7 +14,7 @@ if not os.path.exists("results"):
 x_vals=[]
 y_vals=[]
 # открываем файл для записи
-with open("results/results.txt", "w", encoding='utf-8'):
+with open("results/results.txt", "w", encoding='utf-8') as file:
     x=x_min
     while x<=x_max+0.0001: # проходим по всем х от -10 до 10
     # первая сумма (зависит от х)
