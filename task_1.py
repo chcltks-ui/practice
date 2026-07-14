@@ -1,6 +1,7 @@
-import os
-import math
-import matplotlib.pyplot as plt
+# подключение библиотек
+import os # для папок
+import math # для мат.функций
+import matplotlib.pyplot as plt # для графиков
 A=-0.25
 x_min=-10.0
 x_max=10.0
@@ -19,4 +20,3 @@ while x<=x_max+0.0001:
         for i in range(1,6):
             sum2+=i*math.cos((i+1)*A+1)
             y=sum1*sum2
-            
