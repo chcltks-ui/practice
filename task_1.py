@@ -35,3 +35,17 @@ y_vals.append(y)
 #перехожу к след х
 x+=step
 print("Файл results.txt создан!")
+# построение графика :(
+plt.figure(figsize=(10, 6)) #размеры графика
+plt.plot(x_vals, y_vals, color='blue', linewidth=2) #линия по точкам
+#сетка и подписи
+plt.grid(True)
+plt.xlabel('X')
+plt.ylabel('F(X')
+plt.title('График функции для задания 1')
+#сохраняю фото в папку
+plt.savefig('results/graph_task_1.png')
+#показываю график на экране
+plt.show()
+print("График сохранен в папку results как graph_task_1.png")
+input("Нажмите Enter для выхода...") #это тип чтоб окно сразу не закрылось
