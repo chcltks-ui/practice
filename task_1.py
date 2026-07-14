@@ -34,3 +34,4 @@ x_vals.append(x)
 y_vals.append(y)
 #перехожу к след х
 x+=step
+print("Файл results.txt создан!")
