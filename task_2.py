@@ -41,3 +41,13 @@ ax1.set_title('1) 3D поверхность (изометрия)') #заголо
 ax1.scatter(x10, x20, y0, color='red', s=50, label=f'({x10}, {x20}, {y0:.3f})')
 ax1.legend #эта вся лабуда для того чтобы тест.точку красным кружком отметить
 fig.colorbar(surf1, ax=ax1, shrink=0.6, pad=0.1) #шкала показывает соответствие цвета и значения у
+    #2 график - вид сверху
+ax2=fig.add_subplot(2, 2, 2, projection='3d') #область для 3д графика строка 1 столбец 2
+surf2=ax2.plot_surface(X1, X2, Y, cmap='viridis', edgecolor='none') #нарисовала ту же поверхность
+ax2.view_init(elev=90, azim=-90) #вид сверху (угол наклона, поворот)
+#подписи осей
+ax2.set_xlabel('x1')
+ax2.set_ylabel('x2')
+ax2.set_zticks([]) #ось ZZZZZZZZ В МУСОР ее не надо
+ax2.set_title('2) Вид сверху') #заголовок
+fig.colorbar(surf2, ax=ax2, shrink=0.6, pad=0.1) #цветовая шкала
