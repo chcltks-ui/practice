@@ -62,3 +62,14 @@ ax3.set_xlabel('x1')
 ax3.set_ylabel(f'y=f(x1, {x20:.5f})')
 ax3.set_title(f'3) Сечение при х2={x20:.5f}')
 ax3.grid(True) #включаю сетку
+    #4 график - сечение при х1=х10
+ax4=fig.add_subplot(2, 2, 4) #2д график строка 2 столбец 2
+x2_plot=np.linspace(x2_min, x2_max, 500) #такой же массив для х2
+y2=f(x10, x2_plot) #значегние при х1=х10
+ax4_plot(x2_plot, y2, 'g-', linewidth=2) #зелененькая линия
+ax4.scatter(x20, y0, color='red', s=50, zorder=5) #точка круг точка круг аааа
+#подписи осей
+ax4.set_xlabel('x2')
+ax4.set_ylabel(f'y=f({x10:.5f})')
+ax4.set_title(f'4) Сечение при х2={x10:.5f}')
+ax4.grid(True)
