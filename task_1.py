@@ -24,7 +24,7 @@ with open("results/results.txt", "w", encoding='utf-8') as file:
         # вторая сумма (не зависит)
         sum2=0.0
         for i in range(1,6):
-            sum2+=i*math.cos((i+1)*A+1)
+            sum2+=i*math.cos((i+1)*A+i)
             #значение функции
         y=sum1*sum2
 # записываю в файл х и у через 4 пробела
