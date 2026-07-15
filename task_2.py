@@ -51,3 +51,14 @@ ax2.set_ylabel('x2')
 ax2.set_zticks([]) #ось ZZZZZZZZ В МУСОР ее не надо
 ax2.set_title('2) Вид сверху') #заголовок
 fig.colorbar(surf2, ax=ax2, shrink=0.6, pad=0.1) #цветовая шкала
+    #3 график - сечение при х2=х20
+ax3=fig.add_subplot(2, 2, 3) #обычный 2д график строка 2 столбец 1
+x1_plot=np.linspace(x1_min, x1_max, 500) #это массив значений х1 от -10 до 10 с мелким шагом чтобы типо линия плавная была
+y1=f(x1_plot, x20) #значение функции при фиксированном х2=х20
+ax3_plot(x1_plot, y1, 'b-', linewidth=2) #синяя линия толщиной 2
+ax3.scatter(x10, y0, color='red', s=50, zorder=5) #опять точку в круг
+#подписи осей
+ax3.set_xlabel('x1')
+ax3.set_ylabel(f'y=f(x1, {x20:.5f})')
+ax3.set_title(f'3) Сечение при х2={x20:.5f}')
+ax3.grid(True) #включаю сетку
