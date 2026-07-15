@@ -55,7 +55,7 @@ fig.colorbar(surf2, ax=ax2, shrink=0.6, pad=0.1) #цветовая шкала
 ax3=fig.add_subplot(2, 2, 3) #обычный 2д график строка 2 столбец 1
 x1_plot=np.linspace(x1_min, x1_max, 500) #это массив значений х1 от -10 до 10 с мелким шагом чтобы типо линия плавная была
 y1=f(x1_plot, x20) #значение функции при фиксированном х2=х20
-ax3_plot(x1_plot, y1, 'b-', linewidth=2) #синяя линия толщиной 2
+ax3.plot(x1_plot, y1, 'b-', linewidth=2) #синяя линия толщиной 2
 ax3.scatter(x10, y0, color='red', s=50, zorder=5) #опять точку в круг
 #подписи осей
 ax3.set_xlabel('x1')
@@ -66,7 +66,7 @@ ax3.grid(True) #включаю сетку
 ax4=fig.add_subplot(2, 2, 4) #2д график строка 2 столбец 2
 x2_plot=np.linspace(x2_min, x2_max, 500) #такой же массив для х2
 y2=f(x10, x2_plot) #значегние при х1=х10
-ax4_plot(x2_plot, y2, 'g-', linewidth=2) #зелененькая линия
+ax4.plot(x2_plot, y2, 'g-', linewidth=2) #зелененькая линия
 ax4.scatter(x20, y0, color='red', s=50, zorder=5) #точка круг точка круг аааа
 #подписи осей
 ax4.set_xlabel('x2')
