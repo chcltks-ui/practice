@@ -19,3 +19,8 @@ def read_data(filename):
                 except ValueError:
                     continue #скип строки если не преобразовывается в число
 return x_data, y_data 
+#терь настройка парсинга аргументов командной строки
+parser=argparse.ArgumentParser(description='Построение графика по данным из файла') #парсер с описанием программы
+parser.add_argument('input_file', help='Имя входного файла (например, results.txt)') #обяз.аргумент - имя входного файла
+parser.add_argument('--xticks', type=float, help='Шаг основных рисок по оси Х', default=None) #доп. параметр вар. 9
+args=parser.parse_args() #разбираю аргументы командной строки 
