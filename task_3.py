@@ -2,3 +2,20 @@ import sys #для работы с системой
 import argparse #для разбора аргументов командной строки
 import matplotlib.pyplot as plt
 import os
+#ща буду делать функцию для чтения данных из файла
+def read_data(filename): 
+    x_data=[] #список для х
+    y_data=[] #список для у
+    with open(filename, 'r', encoding='utf-8') as file: #открывваю файл для чтения
+        for line in file: #чтоб читать построчно
+            line=line.strip() #убирает лишние пробелы и переносы строк
+            if not line:
+                continue #скип пустых строк
+            parts=line.split() #разделение строки по пробелам (х    у)
+            if len(parts)==2: #добавление в списки если в строке ровно 2 числа
+                try:
+                    x_data.append(float(parts[0]))
+                    y_data.append(float(parts[1]))
+                except ValueError:
+                    continue #скип строки если не преобразовывается в число
+return x_data, y_data 
