@@ -48,3 +48,4 @@ if args.xticks is not None:
     xtick_positions=np.arange(x_min, x_max+args.xticks, args.xticks) #массив для рисок от мин до макс с шагом args.xticks
     plt.xticks(xtick_positions) #установка рисок на ось х
     print(f"Шаг рисок по оси Х установлен: {args.xticks}")
+plt.show() #показ графика
