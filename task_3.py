@@ -24,3 +24,6 @@ parser=argparse.ArgumentParser(description='Построение графика 
 parser.add_argument('input_file', help='Имя входного файла (например, results.txt)') #обяз.аргумент - имя входного файла
 parser.add_argument('--xticks', type=float, help='Шаг основных рисок по оси Х', default=None) #доп. параметр вар. 9
 args=parser.parse_args() #разбираю аргументы командной строки 
+if not os.path.exists(args.input_file): #проверка существования файла
+    print(f"Ошибка: файл '{args.input_file} не найден!")
+    sys.exit(1) #завершаю прогу с ошибкой
