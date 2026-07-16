@@ -40,3 +40,11 @@ plt.xlabel('X')
 plt.ylabel('F(X)')
 plt.title('График функции (задание 3)')
 plt.grid(True) #сетка
+#если передан параметр --xticks - устанавливается шаг рисок по оси х
+if args.xticks is not None:
+    import numpy as np #импорт только если нужен тип чтоб просто так не тянулось
+    x_min=min(x)
+    x_max=max(x) #границы по иксу
+    xtick_positions=np.arange(x_min, x_max+args.xticks, args.xticks) #массив для рисок от мин до макс с шагом args.xticks
+    plt.xticks(xtick_positions) #установка рисок на ось х
+    print(f"Шаг рисок по оси Х установлен: {args.xticks}")
