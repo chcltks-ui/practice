@@ -25,5 +25,10 @@ parser.add_argument('input_file', help='Имя входного файла (на
 parser.add_argument('--xticks', type=float, help='Шаг основных рисок по оси Х', default=None) #доп. параметр вар. 9
 args=parser.parse_args() #разбираю аргументы командной строки 
 if not os.path.exists(args.input_file): #проверка существования файла
-    print(f"Ошибка: файл '{args.input_file} не найден!")
+    print(f"Ошибка: файл '{args.input_file}' не найден!")
     sys.exit(1) #завершаю прогу с ошибкой
+x, y=read_data(args.input_file) #чтение данных из файла
+if len(x)==0: #проверяю, что данные не пустые
+    print(f"Ошибка: в файле '{args.input_file}' нет данных!")
+    sys.exit(1)
+print(f"Загружено {len(x)} точек из файла '{args.input_file}'")
