@@ -32,3 +32,11 @@ if len(x)==0: #проверяю, что данные не пустые
     print(f"Ошибка: в файле '{args.input_file}' нет данных!")
     sys.exit(1)
 print(f"Загружено {len(x)} точек из файла '{args.input_file}'")
+#строю график
+plt.figure(figsize=(10, 6)) #размер окна
+plt.plot(x, y, color='blue', linewidth=2) #линия
+#подписи
+plt.xlabel('X')
+plt.ylabel('F(X)')
+plt.title('График функции (задание 3)')
+plt.grid(True) #сетка
